@@ -22,6 +22,12 @@ public class ProductController {
         productService.createProduct(productRequest);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public void deleteProduct(@PathVariable String id) {
+        productService.deleteProductById(id);
+    }
+
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public List<ProductResponse>getAllProducts(){

@@ -28,6 +28,10 @@ public class ProductService {
 
         log.info("Product {} is saved",product.getId());
     }
+    public void deleteProductById(String id) {
+        productRepository.deleteById(id);
+        log.info("Product {} is deleted", id);
+    }
 
     public List<ProductResponse>getAllProducts(){
         List<Product>products=productRepository.findAll();
